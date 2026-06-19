@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fatima | Digital Marketing & Content Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink:    #0f0e0d;
+    --paper:  #f8f5ef;
+    --rose:   #c9614a;
+    --blush:  #f0ddd5;
+    --sage:   #3d5a52;
+    --mist:   #e8ede9;
+    --mid:    #6b6560;
+    --rule:   rgba(15,14,13,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5vw;
+    background: rgba(248,245,239,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 5vw 80px;
+    gap: 60px;
+  }
+  .hero-text { max-width: 520px; }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::after {
+    content: '';
+    display: inline-block;
+    width: 40px; height: 1px;
+    background: var(--rose);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--rose);
+  }
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--mid);
+    line-height: 1.75;
+    max-width: 420px;
+    margin-bottom: 40px;
+  }
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+  }
+  .btn-primary {
+    background: var(--rose);
+    color: #fff;
+    padding: 13px 28px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #b55540; transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--rose); border-color: var(--rose); }
+
+  /* Hero visual */
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .avatar-card {
+    background: var(--blush);
+    border-radius: 16px;
+    width: 300px;
+    padding: 36px 28px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 40px rgba(201,97,74,0.12);
+  }
+  .avatar-ring {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), var(--sage));
+    margin: 0 auto 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .avatar-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .avatar-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--rose);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .badge-row {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    margin-top: 16px;
+  }
+  .badge {
+    background: #fff;
+    color: var(--sage);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(61,90,82,0.2);
+  }
+  .avail-dot {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.75rem;
+    color: #3a8a5f;
+    font-weight: 500;
+    margin-top: 18px;
+  }
+  .avail-dot::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #3a8a5f;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 90px 5vw; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    max-width: 500px;
+    margin-bottom: 16px;
+  }
+  .section-subtitle {
+    color: var(--mid);
+    max-width: 480px;
+    margin-bottom: 56px;
+    line-height: 1.75;
+  }
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 0;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--ink); color: var(--paper); }
+  #services .section-label { color: #e88a72; }
+  #services .section-title { color: var(--paper); }
+  #services .section-subtitle { color: rgba(248,245,239,0.6); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .service-card {
+    background: var(--ink);
+    padding: 36px 28px;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .service-card:hover { background: #1a1917; }
+  .service-icon {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--paper);
+  }
+  .service-card p {
+    font-size: 0.85rem;
+    color: rgba(248,245,239,0.55);
+    line-height: 1.65;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--mist); }
+
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .skill-group { margin-bottom: 32px; }
+  .skill-group h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(61,90,82,0.2);
+    padding-bottom: 8px;
+  }
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .skill-tag {
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+  }
+
+  .cert-list { list-style: none; }
+  .cert-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cert-item:last-child { border-bottom: none; }
+  .cert-bullet {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--rose);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+  .cert-item strong { font-weight: 600; display: block; font-size: 0.88rem; }
+  .cert-item span { font-size: 0.8rem; color: var(--mid); }
+
+  /* ── PORTFOLIO ── */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .portfolio-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .portfolio-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(15,14,13,0.08);
+  }
+  .port-header {
+    height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .port-header.dm  { background: linear-gradient(135deg, #fde8e0, #f5c4b5); }
+  .port-header.cs  { background: linear-gradient(135deg, #ddeee8, #b8d9cf); }
+  .port-header.cw  { background: linear-gradient(135deg, #e8e0f5, #c5b8e0); }
+  .port-header.pin { background: linear-gradient(135deg, #fce4e4, #f7b8b8); }
+  .port-body { padding: 22px 22px 26px; }
+  .port-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 6px;
+  }
+  .port-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .port-body p {
+    font-size: 0.82rem;
+    color: var(--mid);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+  .port-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .port-tag {
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.68rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--rule);
+  }
+
+  /* ── WHY HIRE ── */
+  #why { background: var(--blush); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 28px;
+  }
+  .why-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 28px 22px;
+    border: 1px solid rgba(201,97,74,0.12);
+  }
+  .why-stat {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--rose);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .why-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .why-desc { font-size: 0.78rem; color: var(--mid); line-height: 1.55; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--sage);
+    color: var(--paper);
+    text-align: center;
+    padding: 100px 5vw;
+  }
+  #contact .section-label { color: #a8c4bc; }
+  #contact .section-title { color: var(--paper); max-width: 600px; margin: 0 auto 16px; }
+  #contact .section-subtitle { color: rgba(248,245,239,0.65); max-width: 440px; margin: 0 auto 48px; }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1);
+    color: var(--paper);
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 11px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: background 0.2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.18); }
+
+  .hire-cta {
+    background: var(--rose);
+    color: #fff;
+    padding: 16px 40px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hire-cta:hover { background: #b55540; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(248,245,239,0.4);
+    text-align: center;
+    padding: 24px 5vw;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+  footer span { color: var(--rose); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 100px 5vw 60px; }
+    .hero-visual { display: none; }
+    .skills-layout { grid-template-columns: 1fr; gap: 32px; }
+    .nav-links { display: none; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Fatima F.</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text fade-in">
+    <p class="hero-eyebrow">Available for hire</p>
+    <h1>Words that<br><em>convert.</em><br>Support that<br>retains.</h1>
+    <p class="hero-desc">
+      Digital Marketing Specialist, Content Writer &amp; Customer Support Pro — I help businesses grow online, communicate clearly, and keep customers happy.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Hire Me Now</a>
+      <a href="#portfolio" class="btn-ghost">See My Work</a>
+    </div>
+  </div>
+  <div class="hero-visual fade-in">
+    <div class="avatar-card">
+      <div class="avatar-ring">F</div>
+      <div class="avatar-name">Fatima</div>
+      <div class="avatar-title">Digital Marketing · Content · Support</div>
+      <div class="badge-row">
+        <span class="badge">Pinterest SEO</span>
+        <span class="badge">Affiliate Marketing</span>
+        <span class="badge">Chat Support</span>
+        <span class="badge">Content Writing</span>
+        <span class="badge">Canva Design</span>
+      </div>
+      <div class="avail-dot">Open to work — remote</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">What I Do</p>
+  <h2 class="section-title">Four ways I can help your business</h2>
+  <p class="section-subtitle">From growing your online presence to keeping your customers satisfied — I cover the full customer journey.</p>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon">📣</div>
+      <h3>Digital Marketing</h3>
+      <p>Pinterest strategy, organic traffic growth, affiliate campaign management, and content funnels that drive clicks and conversions — without paid ads.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">💬</div>
+      <h3>Chat &amp; Customer Support</h3>
+      <p>Fast, friendly, and solution-focused. I handle live chat, email tickets, and social DMs to resolve issues and keep customers coming back.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">✍️</div>
+      <h3>Content Writing</h3>
+      <p>Blog posts, product descriptions, social captions, and email copy — written with clarity and SEO in mind. Engaging content that ranks and resonates.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🎨</div>
+      <h3>Visual Content &amp; Pinterest Management</h3>
+      <p>Canva-designed pins, branded graphics, and full Pinterest account management — optimised boards, keyword-rich descriptions, and consistent posting.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">My Toolkit</p>
+  <h2 class="section-title">Skills &amp; Certifications</h2>
+  <p class="section-subtitle">A focused set of in-demand skills, built for real remote work.</p>
+  <div class="skills-layout">
+    <div>
+      <div class="skill-group fade-in">
+        <h4>Digital Marketing</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Pinterest SEO</span>
+          <span class="skill-tag">Affiliate Marketing</span>
+          <span class="skill-tag">Organic Traffic</span>
+          <span class="skill-tag">ClickBank</span>
+          <span class="skill-tag">Amazon Associates</span>
+          <span class="skill-tag">Email Marketing</span>
+          <span class="skill-tag">Lead Generation</span>
+        </div>
+      </div>
+      <div class="skill-group fade-in">
+        <h4>Content &amp; Writing</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Blog Writing</span>
+          <span class="skill-tag">SEO Copywriting</span>
+          <span class="skill-tag">Product Descriptions</span>
+          <span class="skill-tag">Social Media Captions</span>
+          <span class="skill-tag">Email Copy</span>
+          <span class="skill-tag">Proofreading</span>
+        </div>
+      </div>
+      <div class="skill-group fade-in">
+        <h4>Customer Support</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Live Chat Support</span>
+          <span class="skill-tag">Email Ticketing</span>
+          <span class="skill-tag">Complaint Resolution</span>
+          <span class="skill-tag">CRM Basics</span>
+          <span class="skill-tag">Social DM Handling</span>
+        </div>
+      </div>
+      <div class="skill-group fade-in">
+        <h4>Tools &amp; Platforms</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Canva</span>
+          <span class="skill-tag">Pinterest</span>
+          <span class="skill-tag">Google Analytics</span>
+          <span class="skill-tag">Notion</span>
+          <span class="skill-tag">Google Docs/Sheets</span>
+          <span class="skill-tag">Blogger</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label" style="margin-bottom:12px;">Certifications &amp; Learning</div>
+      <ul class="cert-list fade-in">
+        <li class="cert-item">
+          <div class="cert-bullet"></div>
+          <div>
+            <strong>Google Digital Garage — Fundamentals of Digital Marketing</strong>
+            <span>Google · In Progress / Completed</span>
+          </div>
+        </li>
+        <li class="cert-item">
+          <div class="cert-bullet"></div>
+          <div>
+            <strong>HubSpot Academy — Content Marketing</strong>
+            <span>HubSpot · Free Certification</span>
+          </div>
+        </li>
+        <li class="cert-item">
+          <div class="cert-bullet"></div>
+          <div>
+            <strong>Meta Blueprint — Social Media Marketing</strong>
+            <span>Meta · Free Certification</span>
+          </div>
+        </li>
+        <li class="cert-item">
+          <div class="cert-bullet"></div>
+          <div>
+            <strong>Pinterest Business — Platform Expertise</strong>
+            <span>Self-trained · Hands-on Experience</span>
+          </div>
+        </li>
+        <li class="cert-item">
+          <div class="cert-bullet"></div>
+          <div>
+            <strong>Canva Design School — Visual Content</strong>
+            <span>Canva · Badge Earned</span>
+          </div>
+        </li>
+      </ul>
+      <div style="margin-top: 28px; padding: 20px; background: #fff; border-radius: 8px; border: 1px solid var(--rule);">
+        <div class="section-label" style="margin-bottom:8px;">Languages</div>
+        <p style="font-size: 0.84rem; color: var(--mid);">
+          🇵🇰 <strong>Urdu</strong> — Native &nbsp;|&nbsp; 🌍 <strong>English</strong> — Professional Proficiency
+        </p>
+        <p style="font-size: 0.78rem; color: var(--mid); margin-top: 8px;">Able to serve English-speaking clients globally and Urdu-speaking markets in South Asia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <p class="section-label">Selected Work</p>
+  <h2 class="section-title">Projects &amp; Samples</h2>
+  <p class="section-subtitle">A snapshot of the work I do — from tools I've built to content strategies I've designed.</p>
+  <div class="portfolio-grid">
+    <div class="portfolio-card fade-in">
+      <div class="port-header pin">📌</div>
+      <div class="port-body">
+        <div class="port-type">Tool Development</div>
+        <h3>Pinterest Pin Generator</h3>
+        <p>Built a fully functional React-based Pin Generator tool for batch-creating Pinterest content. Designed for personal use and as a Fiverr/Gumroad sellable digital product.</p>
+        <div class="port-tags">
+          <span class="port-tag">React</span><span class="port-tag">Pinterest</span><span class="port-tag">Fiverr Ready</span><span class="port-tag">Gumroad</span>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-card fade-in">
+      <div class="port-header dm">📈</div>
+      <div class="port-body">
+        <div class="port-type">Digital Marketing Strategy</div>
+        <h3>Zero-Budget Pinterest Growth Plan</h3>
+        <p>Developed a 2-year phased digital marketing roadmap — from zero budget to scaled income — using Pinterest organic traffic, affiliate programs, and content funnels.</p>
+        <div class="port-tags">
+          <span class="port-tag">Pinterest SEO</span><span class="port-tag">Affiliate</span><span class="port-tag">Strategy</span><span class="port-tag">Organic Traffic</span>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-card fade-in">
+      <div class="port-header cw">✍️</div>
+      <div class="port-body">
+        <div class="port-type">Content Writing</div>
+        <h3>SEO Blog &amp; Social Content</h3>
+        <p>Produced keyword-optimised blog posts, Pinterest pin descriptions, and social media captions for niches including digital marketing, lifestyle, and e-commerce.</p>
+        <div class="port-tags">
+          <span class="port-tag">SEO Writing</span><span class="port-tag">Blogging</span><span class="port-tag">Captions</span><span class="port-tag">Pin Descriptions</span>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-card fade-in">
+      <div class="port-header cs">💬</div>
+      <div class="port-body">
+        <div class="port-type">Branding &amp; Design</div>
+        <h3>Digital Skills Hub — Marketing Flyer</h3>
+        <p>Designed a professional marketing flyer for "The Digital Skills Hub," a full-stack developer training institute — handling brand identity, copy, and visual layout in Canva.</p>
+        <div class="port-tags">
+          <span class="port-tag">Canva</span><span class="port-tag">Branding</span><span class="port-tag">Copywriting</span><span class="port-tag">Ed-Tech</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY HIRE -->
+<section id="why">
+  <p class="section-label">Why Choose Me</p>
+  <h2 class="section-title">What makes me the right hire</h2>
+  <p class="section-subtitle">I bring more than just skills — I bring reliability, speed, and a genuine drive to deliver results.</p>
+  <div class="why-grid">
+    <div class="why-card fade-in">
+      <div class="why-stat">100%</div>
+      <div class="why-label">Remote Ready</div>
+      <div class="why-desc">Fully set up for remote work across time zones with reliable communication and fast response times.</div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-stat">24h</div>
+      <div class="why-label">Turnaround</div>
+      <div class="why-desc">Most content and support tasks delivered within 24 hours. Urgent projects handled with priority.</div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-stat">4-in-1</div>
+      <div class="why-label">Multi-Skilled</div>
+      <div class="why-desc">Marketing + Support + Content + Design — one hire that covers multiple roles for small teams and startups.</div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-stat">0→∞</div>
+      <div class="why-label">Growth Mindset</div>
+      <div class="why-desc">Started from zero and built real skills through consistent action. I learn fast and adapt to your workflow.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get In Touch</p>
+  <h2 class="section-title">Ready to work together?</h2>
+  <p class="section-subtitle">I'm open to freelance projects, full-time remote roles, and long-term contracts. Let's talk.</p>
+  <div class="contact-row">
+    <a href="mailto:fatimauok@gmail.com" class="contact-link">📧 Email Me</a>
+  <a href="mailto:fatimauok@gmail.com" class="hire-cta">Hire Me Now →</a>
+</section>
+
+<footer>
+  Crafted with care — <span>Fatima</span> · Digital Marketing &amp; Content Specialist · Open to Remote Work Worldwide
+</footer>
+
+<script>
+  // Intersection Observer for fade-ins
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
